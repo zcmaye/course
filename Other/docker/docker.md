@@ -150,6 +150,7 @@ sudo tee /etc/docker/daemon.json << 'EOF'
 {
 	"registry-mirrors":[
 		"https://docker.1ms.run",
+		"https://docker.xuanyuan.me",
 		"https://docker.m.daocloud.io",
 		"https://docker-0.unsee.tech",
 		"https://docker.1panel.live",
@@ -1034,7 +1035,7 @@ sudo docker build -f dockerfile -t myapp:1.0 .
 创建一个 `Dockerfile` 文件，定义基础镜像和开发工具：
 
 ```dockerfile
-FROM gcc:latest 
+FROM gcc:latest
 
 LABEL author="zcmaye"
 LABEL version="0.1"
@@ -1051,10 +1052,37 @@ RUN rm -rf /var/lib/apt/lists/*         #清理缓存
 
 
 #设置工作目录
-WORKDIR /workspace
+WORKDIR /code-space
 
 #启动时进入bash
 CMD ["bash"]
+```
+
++ 新版本，加入了openssh远程控制
+
+```bash
+FROM gcc:latest
+
+LABEL author="zcmaye"
+LABEL version="0.2"
+LABEL description="这是用于C/C++开发的镜像"
+
+# 更新 apt 并安装必备软件（加入 openssh-server）
+RUN apt update && \
+    apt install -y g++ make gdb cmake ninja-build openssh-server
+
+# 配置 SSH：生成主机密钥、创建运行目录、允许 root 登录和密码认证
+RUN ssh-keygen -A && \
+    mkdir -p /var/run/sshd && chmod 0755 /var/run/sshd && \
+    sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config && \
+    sed -i 's/^#\?PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config && \
+    echo "root:你的密码" | chpasswd
+
+# 设置工作目录
+WORKDIR /code-space
+
+# 前台启动 sshd，保持容器运行
+CMD ["/usr/sbin/sshd", "-D"]
 ```
 
 ### 2. 构建镜像
@@ -1067,10 +1095,32 @@ sudo docker build -f Dockerfile -t cpp-dev:0.1 .
 
 ### 3. 运行容器并挂载代码目录
 
+#### 命令行启动
+
 ```shell
-sudo docker run -it --rm -v /mycode:/workspace cpp-dev:0.1
+sudo docker run -it --rm -v /mycode:/code-space cpp-dev:0.1
 ```
 
 - `-it`：交互式终端
 - `--rm`：容器退出后自动删除（可选，避免残留）
 - `-v`：将本地目录挂载到容器的 `/workspace`
+
+#### docker compose启动
+
+```bash
+services:
+  cpp-dev:
+    image: cpp-dev:0.2
+    container_name: cpp-dev
+    restart: unless-stopped
+    tty: true          # 等价于 docker run 的 -t，分配伪终端
+    stdin_open: true     #价于 docker run 的 -i，保持标准输入
+    working_dir: /code-space
+    ports:
+      - "2222:22"        # 宿主机 2222 → 容器 22，避免和 NAS 已有的 22 冲突
+      - "8000:8000"        # 将自己写的服务的端口暴漏出来
+      - "8001:8001"        # 将自己写的服务的端口暴漏出来
+    volumes:
+      - /你的代码目录:/code-space
+```
+

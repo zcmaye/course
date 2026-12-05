@@ -1,4 +1,4 @@
-#include<iostream>
+ï»¿#include<iostream>
 #include<vector>
 #include<string>
 using namespace std;
@@ -26,7 +26,7 @@ public:
 private:
 	int _num;
 public:
-	//ËãÊıÔËËã·û
+	//ç®—æ•°è¿ç®—ç¬¦
 	Int operator+(const Int& right)
 	{
 		return Int(this->_num+right._num);
@@ -51,7 +51,7 @@ public:
 	{
 		return Int(this->_num % right._num);
 	}
-	//×ÔÔöÔËËã·û
+	//è‡ªå¢è¿ç®—ç¬¦
 	Int& operator++()
 	{
 		this->_num++;
@@ -74,7 +74,7 @@ public:
 		this->_num--;
 		return t;
 	}
-	//Î»ÔËËã·û |     &     ~     ^     <<     >>    
+	//ä½è¿ç®—ç¬¦ |     &     ~     ^     <<     >>    
 	Int operator|(const Int&right)
 	{
 		return Int(this->_num | right._num);
@@ -99,7 +99,7 @@ public:
 	{
 		return Int(this->_num >> right._num);
 	}
-	//Âß¼­ÔËËã·û || && £¡
+	//é€»è¾‘è¿ç®—ç¬¦ || && ï¼
 	bool operator==(const Int& right)
 	{
 		return this->_num == right._num;
@@ -112,7 +112,7 @@ public:
 	{
 		return !this->_num;
 	}
-	//¸³ÖµÔËËã·û
+	//èµ‹å€¼è¿ç®—ç¬¦
 	Int& operator=(const Int& right)
 	{
 		*this = right;
@@ -148,7 +148,7 @@ public:
 		this->_num &= right._num;
 		return *this;
 	}
-	//µ¥Ä¿ÔËËã·û
+	//å•ç›®è¿ç®—ç¬¦
 	Int operator+()
 	{
 		return Int(+this->_num);
@@ -171,7 +171,7 @@ public:
 		return right;
 	}
 	
-	//ÖØÔØÊäÈëÊä³öÁ÷ÔËËã·û<< >> 
+	//é‡è½½è¾“å…¥è¾“å‡ºæµè¿ç®—ç¬¦<< >> 
 	friend ostream& operator<<(ostream& out,const Int& num)
 	{
 		out << num._num;
@@ -184,7 +184,7 @@ public:
 	}
 };
 
-//ÖØÔØ()
+//é‡è½½()
 class Fun
 {
 	typedef void (*PFUN)();
@@ -204,7 +204,7 @@ void show()
 	cout << "show" << endl;
 }
 
-//¹ÜÀíÖ¸Õë ÖØÔØ->  *
+//ç®¡ç†æŒ‡é’ˆ é‡è½½->  *
 class Auto_ptr
 {
 public:
@@ -230,7 +230,7 @@ public:
 	}
 };
 
-//MyVector ÖØÔØ[]
+//MyVector é‡è½½[]
 class MyVector
 {
 public:

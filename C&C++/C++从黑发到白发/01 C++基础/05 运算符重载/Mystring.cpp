@@ -1,4 +1,4 @@
-#define _CRT_SECURE_NO_WARNINGS
+ï»¿#define _CRT_SECURE_NO_WARNINGS
 #include<iostream>
 #include<string>
 using namespace std;
@@ -30,7 +30,7 @@ public:
 			c_str = NULL;
 		}
 	}
-	// constº¯Êı²»ÄÜĞŞ¸ÄÆäÊı¾İ³ÉÔ±, ½ö½öÆğµ½Êä³öÊı¾İµÄ×÷ÓÃ
+	// constå‡½æ•°ä¸èƒ½ä¿®æ”¹å…¶æ•°æ®æˆå‘˜, ä»…ä»…èµ·åˆ°è¾“å‡ºæ•°æ®çš„ä½œç”¨
 	int length()const
 	{
 		return size;
@@ -39,7 +39,7 @@ public:
 	{
 		return c_str;
 	}
-	//ÖØÔØ¸³ÖµÔËËã·û£¬Ê¹µÃ¿ÉÒÔÊ¹ÓÃ¶ÔÏóÓë"xxxxxx"À´¸³Öµ
+	//é‡è½½èµ‹å€¼è¿ç®—ç¬¦ï¼Œä½¿å¾—å¯ä»¥ä½¿ç”¨å¯¹è±¡ä¸"xxxxxx"æ¥èµ‹å€¼
 	MyString& operator=(const MyString& other)
 	{
 		this->size = other.size;
@@ -58,16 +58,16 @@ public:
 	}
 	MyString& operator+=(const MyString&other)
 	{
-		//±£´æ±¾ÀàµÄ×Ö·û´®
+		//ä¿å­˜æœ¬ç±»çš„å­—ç¬¦ä¸²
 		char *temp = new char[size + 1];
 		strcpy(temp, c_str);
-		//ÊÍ·Å±¾ÀàÖ¸Õë,²¢ÖØĞÂÉêÇëÄÚ´æ
+		//é‡Šæ”¾æœ¬ç±»æŒ‡é’ˆ,å¹¶é‡æ–°ç”³è¯·å†…å­˜
 		delete[] c_str;
 		size = size + other.size;
 		c_str = new char[size + 1];
 		strcpy(c_str, temp);
 		strcat(c_str, other.c_str);
-		//ÊÍ·ÅÁÙÊ±ÉêÇëµÄÄÚ´æ
+		//é‡Šæ”¾ä¸´æ—¶ç”³è¯·çš„å†…å­˜
 		delete[] temp;
 		return *this;
 	}
@@ -99,7 +99,7 @@ public:
 	{
 		return this;
 	}
-	//ÖØÔØ[]
+	//é‡è½½[]
 	char& operator[](int index)
 	{
 		return c_str[index];
@@ -120,11 +120,11 @@ public:
 	}
 	friend istream&operator>>(istream&in, MyString&other)
 	{
-		cout << "ÇëÊäÈë<=" << other.size << "¸ö×Ö·ûµÄ×Ö·û´®" << endl;
+		cout << "è¯·è¾“å…¥<=" << other.size << "ä¸ªå­—ç¬¦çš„å­—ç¬¦ä¸²" << endl;
 		in >> other.c_str;
 		return in;
 	}
-	//×Ö·û´®·­×ª
+	//å­—ç¬¦ä¸²ç¿»è½¬
 	void reverse()
 	{
 		char ch;
@@ -138,13 +138,13 @@ public:
 
 
 private:
-	int size;		//×Ö·û´®´óĞ¡
-	char *c_str;	//×Ö·û´®Ö¸Õë
+	int size;		//å­—ç¬¦ä¸²å¤§å°
+	char *c_str;	//å­—ç¬¦ä¸²æŒ‡é’ˆ
 };
 int main()
 {
 	MyString str("maye");
-	*str="ÄªÓ°";
+	*str="è«å½±";
 	str("visual studio~");
 	cout << str << endl;
 	cout << str->length() << endl;

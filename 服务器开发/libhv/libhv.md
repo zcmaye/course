@@ -27,7 +27,7 @@ cd libhv
 
 然后执行cmake命令(把openssl的路径替换成你的,openssl的libcrypto.lib库所在的路径)
 
-> openssl需要安装，[下载安装包](https://slproweb.com/download/Win64OpenSSL-3_3_1.exe)安装即可，在安装目录就有头文件和库文件目录
+> openssl需要安装，[下载安装包](https://slproweb.com/products/Win32OpenSSL.html)安装即可，在安装目录就有头文件和库文件目录
 
 ```sh
 cmake -B build -DWITH_OPENSSL=ON -DOPENSSL_ROOT_DIR=F:\Tools\OpenSSL-Win64
